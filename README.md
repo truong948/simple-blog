@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lab 4 - Simple Blog (Next.js + Supabase)
 
-## Getting Started
+Project nay duoc trien khai theo bai thuc hanh 4:
+- Supabase Authentication (Email/Password + GitHub OAuth)
+- Row Level Security (RLS)
+- CRUD bai viet
+- Binh luan bai viet
 
-First, run the development server:
+## 1. Cai dat
+
+```bash
+npm install
+```
+
+## 2. Cau hinh bien moi truong
+
+File mau da co san:
+- `.env.example`
+- `.env.local`
+
+Cap nhat 2 gia tri sau trong `.env.local`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
+```
+
+## 3. Tao schema trong Supabase
+
+1. Mo Supabase Dashboard.
+2. Vao SQL Editor.
+3. Chay noi dung file `supabase/schema.sql`.
+
+File SQL da bao gom:
+- Bang `profiles`, `posts`, `comments`
+- Trigger tao profile khi user dang ky
+- Trigger tao slug
+- Trigger cap nhat `updated_at`
+- Tat ca RLS policies can thiet
+
+## 4. Cau hinh GitHub OAuth (tuy chon nhung co trong lab)
+
+1. Supabase Dashboard -> Authentication -> Providers -> GitHub -> Enable.
+2. Tao OAuth App tren GitHub:
+	- Homepage URL: `http://localhost:3000`
+	- Callback URL: `https://<project-id>.supabase.co/auth/v1/callback`
+3. Copy Client ID va Client Secret vao Supabase.
+
+## 5. Chay project
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mo `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 6. Cac route chinh
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` Danh sach bai viet published
+- `/posts/[slug]` Chi tiet bai viet + binh luan
+- `/register` Dang ky
+- `/login` Dang nhap
+- `/dashboard` Quan ly bai viet cua user
+- `/dashboard/new` Tao bai viet
+- `/dashboard/edit/[id]` Chinh sua bai viet
 
-## Learn More
+## 7. Kiem tra nhanh theo checklist lab
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Dang ky tai khoan moi.
+2. Dang nhap email/password.
+3. Thu dang nhap GitHub OAuth.
+4. Tao bai viet draft va published.
+5. Kiem tra trang chu chi hien published.
+6. Sua, xoa bai viet trong dashboard.
+7. Dang nhap user khac va thu sua bai viet khong phai cua minh (RLS se chan).
